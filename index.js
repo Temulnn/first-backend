@@ -1,0 +1,180 @@
+import express from "express";
+
+const app = express();
+const PORT = 4000;
+export const ANIMALS = [
+  {
+    id: 1,
+    name: "Бобик",
+    emoji: "🐶",
+    type: "dog",
+    typeName: "Нохой",
+    age: 2,
+    gender: "эр",
+    description: "Хөгжилтэй, хүүхдүүдтэй сайн тоглодог.",
+    likes: ["Бөмбөг", "Гүйх", "Мах"],
+  },
+  {
+    id: 2,
+    name: "Цасаа",
+    emoji: "🐕",
+    type: "dog",
+    typeName: "Нохой",
+    age: 4,
+    gender: "эм",
+    description: "Тайван, гэрээ сайн хамгаалдаг.",
+    likes: ["Алхах", "Яс"],
+  },
+  {
+    id: 3,
+    name: "Баавгай",
+    emoji: "🦮",
+    type: "dog",
+    typeName: "Нохой",
+    age: 1,
+    gender: "эр",
+    description: "Том биетэй ч их эелдэг гөлөг.",
+    likes: ["Усанд орох", "Тэврүүлэх"],
+  },
+  {
+    id: 4,
+    name: "Мишка",
+    emoji: "🐱",
+    type: "cat",
+    typeName: "Муур",
+    age: 3,
+    gender: "эр",
+    description: "Наранд хэвтэх дуртай залхуу муур.",
+    likes: ["Нар", "Сүү", "Унтах"],
+  },
+  {
+    id: 5,
+    name: "Хараа",
+    emoji: "🐈‍⬛",
+    type: "cat",
+    typeName: "Муур",
+    age: 2,
+    gender: "эм",
+    description: "Шөнө их идэвхтэй, тоглоомч.",
+    likes: ["Утас", "Хулгана тоглоом"],
+  },
+  {
+    id: 6,
+    name: "Шарга",
+    emoji: "🐈",
+    type: "cat",
+    typeName: "Муур",
+    age: 5,
+    gender: "эм",
+    description: "Ухаалаг, ганцаараа байж чаддаг.",
+    likes: ["Цонх", "Загас"],
+  },
+  {
+    id: 7,
+    name: "Цагаан",
+    emoji: "🐰",
+    type: "rabbit",
+    typeName: "Туулай",
+    age: 1,
+    gender: "эм",
+    description: "Зөөлөн үстэй, лууванд дуртай.",
+    likes: ["Лууван", "Байцаа"],
+  },
+  {
+    id: 8,
+    name: "Бөмбөлөг",
+    emoji: "🐇",
+    type: "rabbit",
+    typeName: "Туулай",
+    age: 2,
+    gender: "эр",
+    description: "Үсрэх дуртай хурдан туулай.",
+    likes: ["Үсрэх", "Өвс"],
+  },
+  {
+    id: 9,
+    name: "Саарал",
+    emoji: "🐰",
+    type: "rabbit",
+    typeName: "Туулай",
+    age: 3,
+    gender: "эм",
+    description: "Тайван, гарт амархан ордог.",
+    likes: ["Тэврүүлэх", "Алим"],
+  },
+  {
+    id: 10,
+    name: "Жиргээ",
+    emoji: "🐦",
+    type: "bird",
+    typeName: "Шувуу",
+    age: 1,
+    gender: "эр",
+    description: "Өглөө бүр дуулдаг.",
+    likes: ["Дуулах", "Үр"],
+  },
+  {
+    id: 11,
+    name: "Тоть",
+    emoji: "🦜",
+    type: "bird",
+    typeName: "Шувуу",
+    age: 6,
+    gender: "эм",
+    description: "20 үг хэлж чаддаг ярианч тоть.",
+    likes: ["Ярих", "Самар"],
+  },
+  {
+    id: 12,
+    name: "Ангаахай",
+    emoji: "🐤",
+    type: "bird",
+    typeName: "Шувуу",
+    age: 1,
+    gender: "эм",
+    description: "Жижигхэн, шар өнгөтэй, их сониуч.",
+    likes: ["Тоглоом", "Будаа"],
+  },
+];
+
+app.get("/", (req, res) => {
+  res.send("🐾 Амьтдын server ажиллаж байна!");
+  res.json({ count: ANIMALS.length });
+});
+
+app.get("/animals", (req, res) => {
+  res.json(ANIMALS);
+});
+
+app.get("/random", (req, res) => {
+  const randomId = Math.floor(Math.random() * ANIMALS.length);
+  const randomAnimal = ANIMALS.filter((animal) => {
+    return animal.id === randomId;
+  });
+  res.json(randomAnimal);
+});
+
+app.get("/count", (req, res) => {
+  const animalsLength = ANIMALS.length;
+  res.json(animalsLength);
+});
+
+app.get("/names", (req, res) => {
+  const names = ANIMALS.map((animal) => {
+    return animal.name;
+  });
+  res.json(names);
+});
+
+app.get("/young", (req, res) => {
+  const young = ANIMALS.filter((animal) => {
+    return animal.age <= 2;
+  });
+  const youngCount = young.length;
+  res.json(youngCount);
+});
+
+app.listen(PORT, (error) => {
+  if (error) throw error;
+  console.log(`🐾 Server: http://localhost:${PORT}`);
+});
